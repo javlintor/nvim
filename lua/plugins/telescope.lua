@@ -52,7 +52,7 @@ return { -- Fuzzy Finder (files, lsp, etc)
     -- terminals are unlisted (see TermOpen autocmd), so <leader>ss skips them; this picker is the only place they show up
     vim.keymap.set('n', '<leader>tt', function()
       local terms = vim.tbl_filter(function(b)
-        return vim.bo[b].buftype == 'terminal'
+        return vim.bo[b].buftype == 'terminal' and not vim.api.nvim_buf_get_name(b):find('lazygit')
       end, vim.api.nvim_list_bufs())
       if #terms == 0 then
         return vim.notify('No terminal buffers', vim.log.levels.INFO)
