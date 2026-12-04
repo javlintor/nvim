@@ -88,12 +88,6 @@ local function send_to_agent(window, label)
         vim.notify('Send to ' .. label .. ' failed: ' .. paste.stderr, vim.log.levels.ERROR)
         return
       end
-      if prompt ~= '' then
-        -- shortcut: fixed delay so the agent doesn't take Enter as part of the paste; raise it if prompts don't submit
-        vim.defer_fn(function()
-          vim.system { 'tmux', 'send-keys', '-t', ':' .. window, 'Enter' }
-        end, 150)
-      end
       vim.system { 'tmux', 'select-window', '-t', ':' .. window }
     end)
   end
