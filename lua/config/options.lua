@@ -70,3 +70,6 @@ vim.filetype.add {
 }
 
 -- vim.opt_local.tabstop = 4
+
+-- Load project .nvim.lua after init.lua, with a :trust prompt
+vim.o.exrc = true

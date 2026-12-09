@@ -9,7 +9,11 @@ return { -- Fuzzy Finder (files, lsp, etc)
     local actions = require 'telescope.actions'
     require('telescope').setup {
       defaults = {
-        file_ignore_patterns = { 'node_modules', '.venv', 'uv.lock', 'package%-lock%.json', "%.git/.*", },
+        -- a project .nvim.lua (exrc) can add patterns via vim.g.telescope_extra_ignore
+        file_ignore_patterns = vim.list_extend(
+          { 'node_modules', '.venv', 'uv.lock', 'package%-lock%.json', '%.git/.*' },
+          vim.g.telescope_extra_ignore or {}
+        ),
         path_display = { 'smart' },
         mappings = {
           n = {
