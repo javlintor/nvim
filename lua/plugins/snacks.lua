@@ -32,11 +32,8 @@ return {
             end
             return {
               icon = "󰊢 ", key = "l",
-              desc = string.format("LazyGit  +%d ~%d -%d", new, mod, del),
-              action = function()
-                vim.env.SKIP = 'install-dbt-deps'
-                vim.cmd('LazyGit')
-              end,
+              desc = string.format("Zdiff  +%d ~%d -%d", new, mod, del),
+              action = ":Zdiff",
             }
           end,
           { icon = " ", key = "q", desc = "Quit", action = ":qa" },
