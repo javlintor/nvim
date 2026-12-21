@@ -73,7 +73,7 @@ return { -- Fuzzy Finder (files, lsp, etc)
                 local bufname = vim.api.nvim_buf_get_name(b)
                 -- a name set with `:file foo` wins; otherwise show the shell's title
                 local label = bufname:find('^term://') and (vim.b[b].term_title or bufname) or
-                vim.fn.fnamemodify(bufname, ':t')
+                    vim.fn.fnamemodify(bufname, ':t')
                 local name = ('%d: %s'):format(b, label)
                 return { value = b, bufnr = b, display = name, ordinal = name }
               end,
