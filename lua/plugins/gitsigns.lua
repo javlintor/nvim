@@ -1,35 +1,12 @@
 return { -- Adds git related signs to the gutter, as well as utilities for managing changes
   'lewis6991/gitsigns.nvim',
   opts = {
-    signs = {
-      add = { text = '+' },
-      change = { text = '~' },
-      delete = { text = '_' },
-      topdelete = { text = '‾' },
-      changedelete = { text = '~' },
-    },
     -- keymaps from the gitsigns README; move across files with <leader>hQ then ]q / [q
     on_attach = function(bufnr)
       local gitsigns = require 'gitsigns'
       local function map(mode, l, r, desc)
         vim.keymap.set(mode, l, r, { buffer = bufnr, desc = desc })
       end
-
-      -- Navigation (in diff mode keep vim's own ]c / [c)
-      map('n', ']c', function()
-        if vim.wo.diff then
-          vim.cmd.normal { vim.v.count1 .. ']c', bang = true }
-        else
-          gitsigns.nav_hunk 'next'
-        end
-      end, 'Next hunk')
-      map('n', '[c', function()
-        if vim.wo.diff then
-          vim.cmd.normal { vim.v.count1 .. '[c', bang = true }
-        else
-          gitsigns.nav_hunk 'prev'
-        end
-      end, 'Prev hunk')
 
       -- Actions
       map('n', '<leader>hs', gitsigns.stage_hunk, '[H]unk [S]tage (toggles: unstages if staged)')
