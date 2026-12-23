@@ -71,15 +71,16 @@ return {
       sections = {
         { section = "terminal", cmd = { "printf", "%s", header() }, height = 6, width = 72, padding = 1 },
         -- function so the folder is read each time the dashboard opens, not once at startup
-        -- plus the git branch, omitted outside a repo or on a detached HEAD
         function()
-          local text = { { vim.fn.fnamemodify(vim.fn.getcwd(), ":t"), hl = "Comment" } }
-          local branch = vim.trim(vim.fn.system { "git", "branch", "--show-current" })
-          if vim.v.shell_error == 0 and branch ~= "" then
-            table.insert(text, { "   \u{e0a0} " .. branch, hl = "Special" })
-          end
-          return { text = text, align = "center", padding = 1 }
+          return { text = { vim.fn.fnamemodify(vim.fn.getcwd(), ":t"), hl = "Comment" }, align = "center" }
         end,
+        -- git branch; hidden outside a repo or on a detached HEAD
+        function()
+          local branch = vim.trim(vim.fn.system { "git", "branch", "--show-current" })
+          if vim.v.shell_error ~= 0 or branch == "" then return nil end
+          return { text = { "\u{e0a0} " .. branch, hl = "Special" }, align = "center" }
+        end,
+        { text = "", padding = 1 }, -- one blank line before the keys, with or without a branch
         { section = "keys",     gap = 1,                            padding = 1 },
         { section = "startup" },
       },
